@@ -8,26 +8,26 @@ interface NavigationProps {
   onOpenBeta?: () => void;
 }
 
+// Mismo diseño que el navbar en producción (transparente arriba, sólido con
+// blur al scrollear, toggle de banderas); links adaptados a la home nueva.
 const SECTION_LINKS = {
   es: [
-    { href: "#nodo-bank", label: "UX Nodo" },
+    { href: "#estandar", label: "El estándar" },
+    { href: "#beneficios", label: "Beneficios" },
+    { href: "#tecnologia", label: "Tecnología" },
+    { href: "#prensa", label: "Prensa" },
   ],
   en: [
-    { href: "#nodo-bank", label: "UX Nodo" },
+    { href: "#estandar", label: "The standard" },
+    { href: "#beneficios", label: "Benefits" },
+    { href: "#tecnologia", label: "Technology" },
+    { href: "#prensa", label: "Press" },
   ],
 };
 
 const ROUTE_LINKS = {
-  es: [
-    { href: "/campus", label: "UX Campus" },
-    { href: "/team", label: "Equipo" },
-    { href: "/press", label: "Prensa" },
-  ],
-  en: [
-    { href: "/campus", label: "UX Campus" },
-    { href: "/team", label: "Team" },
-    { href: "/press", label: "Press" },
-  ],
+  es: [{ href: "/campus", label: "UX Campus" }],
+  en: [{ href: "/campus", label: "UX Campus" }],
 };
 
 const content = {
@@ -35,9 +35,9 @@ const content = {
   en: { cta: "Book a demo", openMenu: "Open menu", closeMenu: "Close menu" },
 };
 
-const SECTION_IDS = ["hero", "nodo-bank", "contacto"];
+const SECTION_IDS = ["estandar", "beneficios", "tecnologia", "prensa", "hablemos"];
 
-const Navigation: React.FC<NavigationProps> = ({ onOpenBeta }) => {
+const Navigation: React.FC<NavigationProps> = () => {
   const location = useLocation();
   const { language } = useLanguage();
   const c = content[language];
@@ -78,85 +78,39 @@ const Navigation: React.FC<NavigationProps> = ({ onOpenBeta }) => {
   }, [isHomePage]);
 
   const handleAnchorClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    setOpen(false);
     if (!isHomePage) return;
     e.preventDefault();
     const el = document.getElementById(href.slice(1));
     if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
-    setOpen(false);
   };
 
   const sectionHref = (href: string) => (isHomePage ? href : `/${href}`);
 
   return (
-    <header
-      className={[
-        "fixed inset-x-0 top-0 z-50 transition-all duration-300",
-        scrolled
-          ? "border-b border-white/10 bg-nav-solid/80 backdrop-blur-xl"
-          : "bg-transparent",
-      ].join(" ")}
-    >
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 md:px-6">
-        <Link to="/" className="flex items-center gap-2 flex-shrink-0">
-          <img src="/lovable-uploads/logo-capital.png" alt="UX Capital" className="h-7 md:h-8 w-auto" />
-        </Link>
+    <>
+      <header
+        className={[
+          "fixed inset-x-0 top-0 z-50 transition-all duration-300",
+          scrolled || open
+            ? "border-b border-white/10 bg-nav-solid/80 backdrop-blur-xl"
+            : "bg-transparent",
+        ].join(" ")}
+      >
+        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 md:px-6">
+          <Link to="/" className="flex flex-shrink-0 items-center gap-2">
+            <img src="/lovable-uploads/logo-capital.png" alt="UX Capital" className="h-7 w-auto md:h-8" />
+          </Link>
 
-        <nav className="hidden items-center gap-7 md:flex">
-          {sectionLinks.map((l) => (
-            <a
-              key={l.href}
-              href={sectionHref(l.href)}
-              onClick={(e) => handleAnchorClick(e, l.href)}
-              className={`text-sm font-medium transition-colors ${
-                active === l.href ? "text-teal" : "text-uxc-muted-foreground hover:text-white"
-              }`}
-            >
-              {l.label}
-            </a>
-          ))}
-          {routeLinks.map((l) => (
-            <Link
-              key={l.href}
-              to={l.href}
-              className="text-sm font-medium text-uxc-muted-foreground hover:text-white transition-colors"
-            >
-              {l.label}
-            </Link>
-          ))}
-        </nav>
-
-        <div className="hidden md:flex items-center gap-3">
-          <div className="flex items-center px-3 py-1 rounded-full bg-white/8 border border-white/15 backdrop-blur">
-            <LanguageToggle />
-          </div>
-          <a
-            href={sectionHref("#contacto")}
-            onClick={(e) => handleAnchorClick(e, "#contacto")}
-            className="inline-flex items-center rounded-full bg-teal px-5 py-2 text-sm font-semibold text-navy-deep transition hover:opacity-90"
-          >
-            {c.cta}
-          </a>
-        </div>
-
-        <button
-          onClick={() => setOpen((o) => !o)}
-          className="md:hidden flex items-center justify-center w-9 h-9 rounded-lg bg-white/10 border border-white/15 hover:bg-white/15 transition-colors"
-          aria-label={open ? c.closeMenu : c.openMenu}
-        >
-          {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-        </button>
-      </div>
-
-      {open && (
-        <div className="fixed inset-0 top-16 z-50 bg-navy-deep md:hidden overflow-y-auto">
-          <nav className="flex flex-col gap-1 px-6 pt-4 pb-8">
+          <nav className="hidden items-center gap-7 lg:flex">
             {sectionLinks.map((l) => (
               <a
                 key={l.href}
                 href={sectionHref(l.href)}
                 onClick={(e) => handleAnchorClick(e, l.href)}
-                className="border-b border-white/5 py-4 font-display text-xl"
-                style={{ color: active === l.href ? "#00C896" : undefined }}
+                className={`text-sm font-medium transition-colors ${
+                  active === l.href ? "text-teal" : "text-uxc-muted-foreground hover:text-white"
+                }`}
               >
                 {l.label}
               </a>
@@ -165,19 +119,67 @@ const Navigation: React.FC<NavigationProps> = ({ onOpenBeta }) => {
               <Link
                 key={l.href}
                 to={l.href}
-                className="border-b border-white/5 py-4 font-display text-xl text-white"
+                className={`text-sm font-medium transition-colors ${
+                  location.pathname.startsWith(l.href) ? "text-teal" : "text-uxc-muted-foreground hover:text-white"
+                }`}
               >
                 {l.label}
               </Link>
             ))}
-            <div className="pt-4 flex justify-center">
-              <div className="flex items-center px-3 py-1 rounded-full bg-white/8 border border-white/15">
+          </nav>
+
+          <div className="hidden items-center gap-3 lg:flex">
+            <div className="flex items-center rounded-full border border-white/15 bg-white/8 px-3 py-1 backdrop-blur">
+              <LanguageToggle />
+            </div>
+            <a
+              href={sectionHref("#hablemos")}
+              onClick={(e) => handleAnchorClick(e, "#hablemos")}
+              className="inline-flex items-center rounded-full bg-teal px-5 py-2 text-sm font-semibold text-navy-deep transition hover:opacity-90 hover:text-navy-deep"
+            >
+              {c.cta}
+            </a>
+          </div>
+
+          <button
+            onClick={() => setOpen((o) => !o)}
+            className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/15 bg-white/10 text-white transition-colors hover:bg-white/15 lg:hidden"
+            aria-label={open ? c.closeMenu : c.openMenu}
+            aria-expanded={open}
+          >
+            {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
+        </div>
+      </header>
+
+      {/* Fuera del <header>: su backdrop-blur lo volvería el contenedor del
+          overlay fijo y el menú quedaría con alto 0. */}
+      {open && (
+        <div className="fixed inset-0 top-16 z-50 overflow-y-auto bg-navy-deep lg:hidden">
+          <nav className="flex flex-col gap-1 px-6 pb-8 pt-4">
+            {sectionLinks.map((l) => (
+              <a
+                key={l.href}
+                href={sectionHref(l.href)}
+                onClick={(e) => handleAnchorClick(e, l.href)}
+                className={`border-b border-white/5 py-4 font-display text-xl ${active === l.href ? "text-teal" : "text-white"}`}
+              >
+                {l.label}
+              </a>
+            ))}
+            {routeLinks.map((l) => (
+              <Link key={l.href} to={l.href} className="border-b border-white/5 py-4 font-display text-xl text-white">
+                {l.label}
+              </Link>
+            ))}
+            <div className="flex justify-center pt-4">
+              <div className="flex items-center rounded-full border border-white/15 bg-white/8 px-3 py-1">
                 <LanguageToggle />
               </div>
             </div>
             <a
-              href={sectionHref("#contacto")}
-              onClick={(e) => handleAnchorClick(e, "#contacto")}
+              href={sectionHref("#hablemos")}
+              onClick={(e) => handleAnchorClick(e, "#hablemos")}
               className="mt-4 inline-flex items-center justify-center rounded-full bg-teal px-5 py-3 font-medium text-navy-deep"
             >
               {c.cta}
@@ -185,7 +187,7 @@ const Navigation: React.FC<NavigationProps> = ({ onOpenBeta }) => {
           </nav>
         </div>
       )}
-    </header>
+    </>
   );
 };
 

@@ -88,17 +88,16 @@ const Press: React.FC = () => {
   const c = content[language];
 
   return (
-    <div className="min-h-screen bg-palette-a">
+    <div className="min-h-screen bg-ic-bg text-white">
       <Navigation />
 
       <section className="px-6 pb-10 pt-32 text-center md:pt-40">
         <FadeUp>
-          <p className="eyebrow text-teal">{c.eyebrow}</p>
+          <p className="eyebrow text-ic-teal">{c.eyebrow}</p>
         </FadeUp>
         <FadeUp delay={0.05}>
           <h1
-            className="mt-4 font-display"
-            style={{ fontSize: 60, lineHeight: 1.05, letterSpacing: "-0.02em" }}
+            className="mt-4 text-balance font-brand font-medium leading-[1.1] tracking-[-0.02em] text-[clamp(30px,5vw,60px)]"
           >
             {c.title}
           </h1>
@@ -113,23 +112,23 @@ const Press: React.FC = () => {
                 href={c.link}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group relative flex h-full cursor-pointer flex-col rounded-2xl border border-white/10 bg-white/5 p-6 backdrop-blur-xl transition-all duration-300 hover:scale-[1.02] hover:border-teal/40"
+                className="group relative flex h-full cursor-pointer flex-col rounded-2xl border border-white/10 bg-white/5 p-6 backdrop-blur-xl transition-all duration-300 hover:scale-[1.02] hover:border-ic-teal/40"
               >
                 <ArrowUpRight
                   size={14}
-                  className="absolute right-4 top-4 text-teal opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+                  className="absolute right-4 top-4 text-ic-teal opacity-0 transition-opacity duration-300 group-hover:opacity-100"
                 />
                 <div className="flex items-center justify-between gap-3">
                   <span
-                    className="inline-flex shrink-0 items-center whitespace-nowrap rounded-full border border-teal text-teal"
+                    className="inline-flex shrink-0 items-center whitespace-nowrap rounded-full border border-ic-teal text-ic-teal"
                     style={{ height: 28, fontSize: 12, padding: "4px 12px", background: "transparent" }}
                   >
                     {c.tag}
                   </span>
-                  <span className="min-w-0 flex-1 truncate text-center text-xs uppercase tracking-[0.18em] text-uxc-muted-foreground">
+                  <span className="min-w-0 flex-1 truncate text-center text-xs uppercase tracking-[0.18em] text-ic-muted">
                     {c.media}
                   </span>
-                  <span className="shrink-0 text-xs text-uxc-muted-foreground">
+                  <span className="shrink-0 text-xs text-ic-muted">
                     {c.date}
                   </span>
                 </div>

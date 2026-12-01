@@ -534,14 +534,14 @@ const PDFSection: React.FC<PDFSectionProps> = ({ onGoToTest, lang }) => {
     <div className="max-w-4xl mx-auto px-4 py-8">
       {/* Header bar */}
       <div className="flex items-center justify-between mb-6 flex-wrap gap-3">
-        <h2 className="text-xl font-semibold text-white font-display">
+        <h2 className="text-xl font-semibold text-white font-brand">
           {c.moduleTitle}
         </h2>
         <a
           href="/Nivel_1_-_Modulo_01.pdf"
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 rounded-full border border-teal/40 px-4 py-2 text-sm font-medium text-teal hover:bg-teal/10 transition-colors"
+          className="inline-flex items-center gap-2 rounded-full border border-ic-teal/40 px-4 py-2 text-sm font-medium text-ic-teal hover:bg-ic-teal/10 transition-colors"
         >
           <Download className="h-4 w-4" />
           {c.downloadPdf}
@@ -551,12 +551,12 @@ const PDFSection: React.FC<PDFSectionProps> = ({ onGoToTest, lang }) => {
       {/* PDF viewer */}
       <div
         ref={containerRef}
-        className="rounded-xl overflow-hidden border border-white/10 bg-uxc-card"
+        className="rounded-xl overflow-hidden border border-white/10 bg-ic-card"
       >
         {loading && (
           <div className="flex flex-col items-center justify-center py-20 gap-4">
-            <div className="h-10 w-10 rounded-full border-4 border-teal/30 border-t-teal animate-spin" />
-            <p className="text-sm text-uxc-muted-foreground">{c.pdfLoading}</p>
+            <div className="h-10 w-10 rounded-full border-4 border-ic-teal/30 border-t-ic-teal animate-spin" />
+            <p className="text-sm text-ic-muted">{c.pdfLoading}</p>
           </div>
         )}
 
@@ -588,7 +588,7 @@ const PDFSection: React.FC<PDFSectionProps> = ({ onGoToTest, lang }) => {
         <div className="mt-8 flex justify-center">
           <Button
             onClick={onGoToTest}
-            className="rounded-full bg-teal text-navy-deep font-semibold px-8 py-3 hover:opacity-90 flex items-center gap-2"
+            className="rounded-full bg-ic-teal text-ic-ink font-semibold px-8 py-3 hover:opacity-90 flex items-center gap-2"
           >
             {c.goToTest}
             <ArrowRight className="h-4 w-4" />
@@ -682,23 +682,23 @@ const TestSection: React.FC<TestSectionProps> = ({ lang }) => {
 
   return (
     <div className="max-w-2xl mx-auto px-4 py-8">
-      <h2 className="text-xl font-semibold text-white font-display mb-6">
+      <h2 className="text-xl font-semibold text-white font-brand mb-6">
         {c.testTitle}
       </h2>
 
       {/* Progress bar */}
       <div className="mb-6">
-        <div className="flex justify-between text-xs text-uxc-muted-foreground mb-2">
+        <div className="flex justify-between text-xs text-ic-muted mb-2">
           <span>
             {c.question} {state.current + 1} {c.of} {questions.length}
           </span>
           <span>{Math.round(progress)}%</span>
         </div>
-        <Progress value={progress} className="h-1.5 bg-white/10 [&>div]:bg-teal" />
+        <Progress value={progress} className="h-1.5 bg-white/10 [&>div]:bg-ic-teal" />
       </div>
 
       {/* Theme badge */}
-      <p className="text-xs font-medium text-teal/80 uppercase tracking-wider mb-3">
+      <p className="text-xs font-medium text-ic-teal/80 uppercase tracking-wider mb-3">
         {q.theme}
       </p>
 
@@ -717,20 +717,20 @@ const TestSection: React.FC<TestSectionProps> = ({ lang }) => {
 
           if (!state.answered) {
             cls +=
-              "border-white/10 bg-uxc-card text-white hover:border-teal/50 hover:bg-teal/5 cursor-pointer";
+              "border-white/10 bg-ic-card text-white hover:border-ic-teal/50 hover:bg-ic-teal/5 cursor-pointer";
           } else if (isCorrect) {
-            cls += "border-teal bg-teal/10 text-teal cursor-default";
+            cls += "border-ic-teal bg-ic-teal/10 text-ic-teal cursor-default";
           } else if (isSelected) {
             cls += "border-red-400 bg-red-400/10 text-red-300 cursor-default";
           } else {
-            cls += "border-white/5 bg-uxc-card/50 text-uxc-muted-foreground cursor-default";
+            cls += "border-white/5 bg-ic-card/50 text-ic-muted cursor-default";
           }
 
           return (
             <button key={i} className={cls} onClick={() => select(i)} disabled={state.answered}>
               <span className="flex items-start gap-3">
                 {state.answered && isCorrect && (
-                  <CheckCircle className="h-4 w-4 mt-0.5 flex-shrink-0 text-teal" />
+                  <CheckCircle className="h-4 w-4 mt-0.5 flex-shrink-0 text-ic-teal" />
                 )}
                 {state.answered && isSelected && !isCorrect && (
                   <XCircle className="h-4 w-4 mt-0.5 flex-shrink-0 text-red-400" />
@@ -752,7 +752,7 @@ const TestSection: React.FC<TestSectionProps> = ({ lang }) => {
         <div
           className={`mb-6 rounded-xl border px-5 py-4 text-sm leading-relaxed ${
             state.selected === q.answer
-              ? "border-teal/30 bg-teal/5 text-teal/90"
+              ? "border-ic-teal/30 bg-ic-teal/5 text-ic-teal/90"
               : "border-red-400/30 bg-red-400/5 text-red-300/90"
           }`}
         >
@@ -769,7 +769,7 @@ const TestSection: React.FC<TestSectionProps> = ({ lang }) => {
         <Button
           onClick={next}
           disabled={!state.answered}
-          className="rounded-full bg-teal text-navy-deep font-semibold px-6 py-2 hover:opacity-90 disabled:opacity-30 disabled:cursor-not-allowed"
+          className="rounded-full bg-ic-teal text-ic-ink font-semibold px-6 py-2 hover:opacity-90 disabled:opacity-30 disabled:cursor-not-allowed"
         >
           {isLast ? c.seeResult : c.next}
           <ArrowRight className="h-4 w-4 ml-2" />
@@ -799,11 +799,11 @@ const ResultScreen: React.FC<ResultScreenProps> = ({ lang, responses, onRetry })
   if (score >= 13) {
     level = c.levelExcellent;
     levelDesc = c.levelDescExcellent;
-    levelColor = "text-teal";
+    levelColor = "text-ic-teal";
   } else if (score >= 9) {
     level = c.levelGood;
     levelDesc = c.levelDescGood;
-    levelColor = "text-blue";
+    levelColor = "text-ic-blue";
   } else {
     level = c.levelInProgress;
     levelDesc = c.levelDescInProgress;
@@ -821,15 +821,15 @@ const ResultScreen: React.FC<ResultScreenProps> = ({ lang, responses, onRetry })
   return (
     <div className="max-w-2xl mx-auto px-4 py-8">
       {/* Score card */}
-      <div className="rounded-2xl border border-white/10 bg-uxc-card p-8 text-center mb-8">
-        <p className="text-5xl font-bold font-display text-white mb-1">
-          {score}<span className="text-2xl text-uxc-muted-foreground">/{total}</span>
+      <div className="rounded-2xl border border-white/10 bg-ic-card p-8 text-center mb-8">
+        <p className="text-5xl font-bold font-brand text-white mb-1">
+          {score}<span className="text-2xl text-ic-muted">/{total}</span>
         </p>
-        <p className="text-sm text-uxc-muted-foreground mb-3">
+        <p className="text-sm text-ic-muted mb-3">
           {score} {c.correct_answers}
         </p>
-        <p className={`text-2xl font-semibold font-display ${levelColor}`}>{level}</p>
-        <p className="text-sm text-uxc-muted-foreground mt-2 max-w-sm mx-auto">{levelDesc}</p>
+        <p className={`text-2xl font-semibold font-brand ${levelColor}`}>{level}</p>
+        <p className="text-sm text-ic-muted mt-2 max-w-sm mx-auto">{levelDesc}</p>
       </div>
 
       {/* Breakdown */}
@@ -838,16 +838,16 @@ const ResultScreen: React.FC<ResultScreenProps> = ({ lang, responses, onRetry })
         {Object.entries(themeMap).map(([theme, { correct, total: t }]) => {
           const pct = Math.round((correct / t) * 100);
           return (
-            <div key={theme} className="rounded-xl border border-white/8 bg-uxc-card px-5 py-4">
+            <div key={theme} className="rounded-xl border border-white/8 bg-ic-card px-5 py-4">
               <div className="flex items-center justify-between mb-2">
                 <span className="text-sm text-white">{theme}</span>
-                <span className={`text-sm font-semibold ${pct === 100 ? "text-teal" : pct >= 50 ? "text-blue" : "text-amber-400"}`}>
+                <span className={`text-sm font-semibold ${pct === 100 ? "text-ic-teal" : pct >= 50 ? "text-ic-blue" : "text-amber-400"}`}>
                   {correct}/{t}
                 </span>
               </div>
               <Progress
                 value={pct}
-                className="h-1 bg-white/10 [&>div]:bg-teal"
+                className="h-1 bg-white/10 [&>div]:bg-ic-teal"
               />
             </div>
           );
@@ -858,7 +858,7 @@ const ResultScreen: React.FC<ResultScreenProps> = ({ lang, responses, onRetry })
       <div className="flex justify-center">
         <Button
           onClick={onRetry}
-          className="rounded-full border border-teal/40 bg-transparent text-teal font-semibold px-8 py-3 hover:bg-teal/10 flex items-center gap-2"
+          className="rounded-full border border-ic-teal/40 bg-transparent text-ic-teal font-semibold px-8 py-3 hover:bg-ic-teal/10 flex items-center gap-2"
         >
           <RotateCcw className="h-4 w-4" />
           {c.retry}
@@ -884,15 +884,15 @@ const CampusPage: React.FC<CampusProps> = ({ onOpenBeta }) => {
   }, []);
 
   return (
-    <div className="min-h-screen bg-palette-a">
+    <div className="min-h-screen bg-ic-bg text-white">
       <Navigation onOpenBeta={onOpenBeta} />
       <div className="pt-20 pb-16">
         <div className="mx-auto max-w-5xl px-4">
           {/* Breadcrumb */}
-          <div className="flex items-center gap-2 pt-6 pb-2 text-sm text-uxc-muted-foreground">
+          <div className="flex items-center gap-2 pt-6 pb-2 text-sm text-ic-muted">
             <Link
               to="/campus"
-              className="flex items-center gap-1 hover:text-teal transition-colors"
+              className="flex items-center gap-1 hover:text-ic-teal transition-colors"
             >
               <ChevronLeft className="h-4 w-4" />
               {c.backLabel}
@@ -903,10 +903,10 @@ const CampusPage: React.FC<CampusProps> = ({ onOpenBeta }) => {
 
           {/* Page header */}
           <div className="py-10 text-center">
-            <p className="text-xs font-semibold uppercase tracking-widest text-teal mb-3">
+            <p className="text-xs font-semibold uppercase tracking-widest text-ic-teal mb-3">
               UX Campus
             </p>
-            <h1 className="text-3xl md:text-4xl font-bold font-display text-white">
+            <h1 className="text-3xl md:text-4xl font-bold font-brand text-white">
               {language === "es" ? "Nivel 1 — Educación Financiera" : "Level 1 — Financial Education"}
             </h1>
           </div>
@@ -914,17 +914,17 @@ const CampusPage: React.FC<CampusProps> = ({ onOpenBeta }) => {
           {/* Tabs */}
           <Tabs value={activeTab} onValueChange={setActiveTab}>
             <div className="flex justify-center mb-6">
-              <TabsList className="bg-uxc-card border border-white/10 rounded-full p-1 gap-1">
+              <TabsList className="bg-ic-card border border-white/10 rounded-full p-1 gap-1">
                 <TabsTrigger
                   value="module"
-                  className="rounded-full px-6 py-2 text-sm font-medium data-[state=active]:bg-teal data-[state=active]:text-navy-deep data-[state=inactive]:text-uxc-muted-foreground flex items-center gap-2"
+                  className="rounded-full px-6 py-2 text-sm font-medium data-[state=active]:bg-ic-teal data-[state=active]:text-ic-ink data-[state=inactive]:text-ic-muted flex items-center gap-2"
                 >
                   <BookOpen className="h-3.5 w-3.5" />
                   {c.tabModule}
                 </TabsTrigger>
                 <TabsTrigger
                   value="test"
-                  className="rounded-full px-6 py-2 text-sm font-medium data-[state=active]:bg-teal data-[state=active]:text-navy-deep data-[state=inactive]:text-uxc-muted-foreground flex items-center gap-2"
+                  className="rounded-full px-6 py-2 text-sm font-medium data-[state=active]:bg-ic-teal data-[state=active]:text-ic-ink data-[state=inactive]:text-ic-muted flex items-center gap-2"
                 >
                   <ClipboardList className="h-3.5 w-3.5" />
                   {c.tabTest}

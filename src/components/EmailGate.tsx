@@ -133,9 +133,9 @@ const EmailGate: React.FC<EmailGateProps> = ({ moduloCaptura, onComplete }) => {
   };
 
   return (
-    <div className="max-w-md mx-auto rounded-2xl border border-white/10 bg-uxc-card p-6 md:p-8 text-center">
-      <h3 className="text-lg font-semibold text-white font-display mb-2">{t.title}</h3>
-      <p className="text-sm text-uxc-muted-foreground leading-relaxed mb-6">{t.subtitle}</p>
+    <div className="max-w-md mx-auto rounded-2xl border border-white/10 bg-ic-card p-6 md:p-8 text-center">
+      <h3 className="text-lg font-semibold text-white font-brand mb-2">{t.title}</h3>
+      <p className="text-sm text-ic-muted leading-relaxed mb-6">{t.subtitle}</p>
       <form onSubmit={handleSubmit} className="flex flex-col gap-4">
         <input
           type="email"
@@ -143,15 +143,15 @@ const EmailGate: React.FC<EmailGateProps> = ({ moduloCaptura, onComplete }) => {
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           placeholder={t.placeholder}
-          className="w-full rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-sm text-white placeholder:text-uxc-muted-foreground focus:outline-none focus:border-teal/50"
+          className="w-full rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-sm text-white placeholder:text-ic-muted focus:outline-none focus:border-ic-teal/50"
         />
 
-        <label className="flex items-start gap-2.5 text-left text-xs text-uxc-muted-foreground cursor-pointer">
+        <label className="flex items-start gap-2.5 text-left text-xs text-ic-muted cursor-pointer">
           <input
             type="checkbox"
             checked={consentChecked}
             onChange={(e) => setConsentChecked(e.target.checked)}
-            className="mt-0.5 h-4 w-4 flex-shrink-0 rounded accent-teal"
+            className="mt-0.5 h-4 w-4 flex-shrink-0 rounded accent-ic-teal"
           />
           <span>
             {t.consentBefore}
@@ -159,7 +159,7 @@ const EmailGate: React.FC<EmailGateProps> = ({ moduloCaptura, onComplete }) => {
               to="/campus/privacidad"
               target="_blank"
               rel="noopener noreferrer"
-              className="underline text-teal hover:text-teal/80"
+              className="underline text-ic-teal hover:text-ic-teal/80"
             >
               {t.consentLink}
             </Link>
@@ -173,8 +173,8 @@ const EmailGate: React.FC<EmailGateProps> = ({ moduloCaptura, onComplete }) => {
           type="submit"
           className={`rounded-full font-semibold px-6 py-3 transition-opacity ${
             consentChecked
-              ? "bg-teal text-navy-deep hover:opacity-90"
-              : "bg-teal/40 text-navy-deep/70 cursor-not-allowed"
+              ? "bg-ic-teal text-ic-ink hover:opacity-90"
+              : "bg-ic-teal/40 text-ic-ink/70 cursor-not-allowed"
           }`}
         >
           {t.cta}

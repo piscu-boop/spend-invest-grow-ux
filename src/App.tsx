@@ -8,11 +8,11 @@ import BetaModal from '@/components/ui/betaModal';
 import Index from "./pages/Index";
 import { useState, useEffect, useCallback, Suspense, lazy } from "react";
 import { initAnalytics } from "@/lib/analytics";
+import { WAITLIST_SCRIPT_URL } from "@/lib/waitlist";
 
 // Code-split secondary routes so the initial bundle only contains the
 // landing page. Each of these is loaded on demand when the user
 // navigates to that route, reducing initial load time on slow devices.
-const Team = lazy(() => import("./pages/Team"));
 const Consumer = lazy(() => import("./pages/Consumer"));
 const Merchant = lazy(() => import("./pages/Merchant"));
 const Manufacturer = lazy(() => import("./pages/Manufacturer"));
@@ -122,9 +122,6 @@ const AppInner: React.FC = () => {
           <Route path="/"
             element={<Index onOpenBeta={() => setBetaOpen(true)} />}
           />
-          <Route path="/team"
-            element={<Team onOpenBeta={() => setBetaOpen(true)} />}
-          />
           <Route path="/consumer"
             element={<Consumer onOpenBeta={() => setBetaOpen(true)} />}
           />
@@ -184,7 +181,7 @@ const AppInner: React.FC = () => {
       <BetaModal
         open={betaOpen}
         onClose={handleCloseBeta}
-        scriptURL="https://script.google.com/macros/s/AKfycbyFReSgYv7uWtrgRK-T9RqLuSrLKW78GqIKeUXO9Efk6LBWIXDHD5l0DAs44KIDt5orFg/exec"
+        scriptURL={WAITLIST_SCRIPT_URL}
       />
     </>
   );

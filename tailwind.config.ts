@@ -20,6 +20,7 @@ export default {
 		extend: {
 			fontFamily: {
 				display: ['Syne', 'Inter', 'system-ui', 'sans-serif'],
+				brand: ['Unbounded', 'Inter', 'system-ui', 'sans-serif'],
 			},
 			colors: {
 				border: 'hsl(var(--border))',
@@ -75,6 +76,28 @@ export default {
 				'uxc-muted': '#1E2A47',
 				'uxc-muted-foreground': '#94A3B8',
 				'nav-solid': '#0A1628',
+				// Home "Invertí Comprando®" (dic 2026)
+				ic: {
+					bg: '#060B18',
+					deep: '#04080F',
+					surface: '#0A1226',
+					card: '#0F1A33',
+					line: '#16213A',
+					line2: '#1E2B48',
+					line3: '#24314F',
+					edge: '#2E3D5E',
+					teal: '#2FE0A4',
+					'teal-hover': '#7CF0C8',
+					'teal-bg': '#0E2A2A',
+					ink: '#04140E',
+					text: '#E8EEF8',
+					soft: '#C5D0E4',
+					muted: '#9AA8C2',
+					subtle: '#7F8DA8',
+					dim: '#5B6B8C',
+					gold: '#F5C451',
+					blue: '#3B82F6',
+				},
 			},
 			borderRadius: {
 				lg: 'var(--radius)',

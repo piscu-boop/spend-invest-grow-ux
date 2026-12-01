@@ -98,14 +98,14 @@ const CampusPrivacy: React.FC = () => {
   const c = content[language];
 
   return (
-    <div className="min-h-screen bg-palette-a">
+    <div className="min-h-screen bg-ic-bg text-white">
       <Navigation />
       <div className="pt-20 pb-16">
         <div className="mx-auto max-w-3xl px-4">
-          <div className="flex items-center gap-2 pt-6 pb-2 text-sm text-uxc-muted-foreground">
+          <div className="flex items-center gap-2 pt-6 pb-2 text-sm text-ic-muted">
             <Link
               to="/campus"
-              className="flex items-center gap-1 hover:text-teal transition-colors"
+              className="flex items-center gap-1 hover:text-ic-teal transition-colors"
             >
               <ChevronLeft className="h-4 w-4" />
               {c.backLabel}
@@ -113,30 +113,30 @@ const CampusPrivacy: React.FC = () => {
           </div>
 
           <div className="py-10">
-            <p className="text-xs font-semibold uppercase tracking-widest text-teal mb-3">
+            <p className="text-xs font-semibold uppercase tracking-widest text-ic-teal mb-3">
               {c.eyebrow}
             </p>
-            <h1 className="text-3xl md:text-4xl font-bold font-display text-white mb-3">
+            <h1 className="text-3xl md:text-4xl font-bold font-brand text-white mb-3">
               {c.title}
             </h1>
           </div>
 
-          <p className="text-base text-uxc-muted-foreground leading-relaxed mb-10">
+          <p className="text-base text-ic-muted leading-relaxed mb-10">
             {c.intro}
           </p>
 
           <div className="flex flex-col gap-8">
             {c.sections.map((s) => (
               <div key={s.heading}>
-                <h2 className="text-lg font-semibold text-white font-display mb-2">
+                <h2 className="text-lg font-semibold text-white font-brand mb-2">
                   {s.heading}
                 </h2>
-                <p className="text-sm text-uxc-muted-foreground leading-relaxed">
+                <p className="text-sm text-ic-muted leading-relaxed">
                   {s.body}
                   {s.email && (
                     <a
                       href={`mailto:${c.contactLabel}`}
-                      className="text-teal underline hover:text-teal/80"
+                      className="text-ic-teal underline hover:text-ic-teal/80"
                     >
                       {c.contactLabel}
                     </a>

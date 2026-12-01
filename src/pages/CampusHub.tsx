@@ -132,19 +132,19 @@ const CampusHub: React.FC<CampusHubProps> = ({ onOpenBeta }) => {
   const c = content[language];
 
   return (
-    <div className="min-h-screen bg-palette-a">
+    <div className="min-h-screen bg-ic-bg text-white">
       <Navigation onOpenBeta={onOpenBeta} />
 
       {/* ── Hero ─────────────────────────────────────────────────────────── */}
       <section className="pt-32 pb-16 px-4">
         <div className="mx-auto max-w-3xl text-center">
-          <p className="text-xs font-semibold uppercase tracking-widest text-teal mb-4">
+          <p className="text-xs font-semibold uppercase tracking-widest text-ic-teal mb-4">
             {c.eyebrow}
           </p>
-          <h1 className="text-4xl md:text-5xl font-bold font-display text-white leading-tight mb-6">
+          <h1 className="text-4xl md:text-5xl font-bold font-brand text-white leading-tight mb-6">
             {c.title}
           </h1>
-          <p className="text-base md:text-lg text-uxc-muted-foreground leading-relaxed max-w-2xl mx-auto">
+          <p className="text-base md:text-lg text-ic-muted leading-relaxed max-w-2xl mx-auto">
             {c.description}
           </p>
         </div>
@@ -153,7 +153,7 @@ const CampusHub: React.FC<CampusHubProps> = ({ onOpenBeta }) => {
       {/* ── Cómo funciona ────────────────────────────────────────────────── */}
       <section className="py-12 px-4">
         <div className="mx-auto max-w-4xl">
-          <h2 className="text-center text-sm font-semibold uppercase tracking-widest text-uxc-muted-foreground mb-10">
+          <h2 className="text-center text-sm font-semibold uppercase tracking-widest text-ic-muted mb-10">
             {c.howTitle}
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -162,17 +162,17 @@ const CampusHub: React.FC<CampusHubProps> = ({ onOpenBeta }) => {
               return (
                 <div
                   key={i}
-                  className="relative rounded-2xl border border-white/10 bg-uxc-card px-6 py-7 flex flex-col gap-3"
+                  className="relative rounded-2xl border border-white/10 bg-ic-card px-6 py-7 flex flex-col gap-3"
                 >
                   {/* Step number */}
-                  <span className="absolute top-5 right-5 text-xs font-bold text-white/15 font-display">
+                  <span className="absolute top-5 right-5 text-xs font-bold text-white/15 font-brand">
                     0{i + 1}
                   </span>
-                  <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-teal/10 border border-teal/20">
-                    <Icon className="h-5 w-5 text-teal" />
+                  <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-ic-teal/10 border border-ic-teal/20">
+                    <Icon className="h-5 w-5 text-ic-teal" />
                   </div>
                   <p className="font-semibold text-white text-base">{step.label}</p>
-                  <p className="text-sm text-uxc-muted-foreground leading-relaxed">{step.detail}</p>
+                  <p className="text-sm text-ic-muted leading-relaxed">{step.detail}</p>
                 </div>
               );
             })}
@@ -183,32 +183,32 @@ const CampusHub: React.FC<CampusHubProps> = ({ onOpenBeta }) => {
       {/* ── Módulos ──────────────────────────────────────────────────────── */}
       <section className="py-12 px-4 pb-24">
         <div className="mx-auto max-w-4xl">
-          <h2 className="text-sm font-semibold uppercase tracking-widest text-uxc-muted-foreground mb-8">
+          <h2 className="text-sm font-semibold uppercase tracking-widest text-ic-muted mb-8">
             {c.modulesTitle}
           </h2>
 
           {/* ── Nivel 1 ───────────────────────────────────────────────── */}
           <div className="flex items-center gap-3 mb-5">
-            <span className="text-xs font-bold uppercase tracking-widest text-teal">
+            <span className="text-xs font-bold uppercase tracking-widest text-ic-teal">
               {c.nivel1Label}
             </span>
             <div className="flex-1 h-px bg-white/10" />
           </div>
 
           {/* Module card */}
-          <div className="rounded-2xl border border-white/10 bg-uxc-card p-6 md:p-8 flex flex-col md:flex-row gap-6 md:items-start">
+          <div className="rounded-2xl border border-white/10 bg-ic-card p-6 md:p-8 flex flex-col md:flex-row gap-6 md:items-start">
             {/* Left: content */}
             <div className="flex-1 flex flex-col gap-4">
               {/* Badge */}
-              <span className="inline-flex self-start items-center rounded-full bg-teal/10 border border-teal/25 px-3 py-1 text-xs font-bold text-teal tracking-wider">
+              <span className="inline-flex self-start items-center rounded-full bg-ic-teal/10 border border-ic-teal/25 px-3 py-1 text-xs font-bold text-ic-teal tracking-wider">
                 {c.badge}
               </span>
 
               <div>
-                <h3 className="text-xl font-bold font-display text-white mb-2">
+                <h3 className="text-xl font-bold font-brand text-white mb-2">
                   {c.moduleTitle}
                 </h3>
-                <p className="text-sm text-uxc-muted-foreground leading-relaxed">
+                <p className="text-sm text-ic-muted leading-relaxed">
                   {c.moduleDesc}
                 </p>
               </div>
@@ -218,7 +218,7 @@ const CampusHub: React.FC<CampusHubProps> = ({ onOpenBeta }) => {
                 {c.tags.map((tag) => (
                   <span
                     key={tag}
-                    className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-uxc-muted-foreground"
+                    className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-ic-muted"
                   >
                     {tag}
                   </span>
@@ -226,7 +226,7 @@ const CampusHub: React.FC<CampusHubProps> = ({ onOpenBeta }) => {
               </div>
 
               {/* Meta row */}
-              <div className="flex items-center gap-4 text-xs text-uxc-muted-foreground">
+              <div className="flex items-center gap-4 text-xs text-ic-muted">
                 <span className="flex items-center gap-1.5">
                   <FileText className="h-3.5 w-3.5" />
                   {c.meta.pdf}
@@ -246,7 +246,7 @@ const CampusHub: React.FC<CampusHubProps> = ({ onOpenBeta }) => {
             <div className="flex md:flex-col md:items-end md:justify-center shrink-0">
               <Link
                 to="/campus/modulo-01"
-                className="inline-flex items-center gap-2 rounded-full bg-teal px-6 py-3 text-sm font-semibold text-navy-deep hover:opacity-90 transition-opacity"
+                className="inline-flex items-center gap-2 rounded-full bg-ic-teal px-6 py-3 text-sm font-semibold text-ic-ink hover:opacity-90 transition-opacity"
               >
                 {c.cta}
                 <ArrowRight className="h-4 w-4" />
@@ -255,19 +255,19 @@ const CampusHub: React.FC<CampusHubProps> = ({ onOpenBeta }) => {
           </div>
 
           {/* Module 02 card */}
-          <div className="mt-4 rounded-2xl border border-white/10 bg-uxc-card p-6 md:p-8 flex flex-col md:flex-row gap-6 md:items-start">
+          <div className="mt-4 rounded-2xl border border-white/10 bg-ic-card p-6 md:p-8 flex flex-col md:flex-row gap-6 md:items-start">
             {/* Left: content */}
             <div className="flex-1 flex flex-col gap-4">
               {/* Badge */}
-              <span className="inline-flex self-start items-center rounded-full bg-teal/10 border border-teal/25 px-3 py-1 text-xs font-bold text-teal tracking-wider">
+              <span className="inline-flex self-start items-center rounded-full bg-ic-teal/10 border border-ic-teal/25 px-3 py-1 text-xs font-bold text-ic-teal tracking-wider">
                 {c.badge2}
               </span>
 
               <div>
-                <h3 className="text-xl font-bold font-display text-white mb-2">
+                <h3 className="text-xl font-bold font-brand text-white mb-2">
                   {c.module2Title}
                 </h3>
-                <p className="text-sm text-uxc-muted-foreground leading-relaxed">
+                <p className="text-sm text-ic-muted leading-relaxed">
                   {c.module2Desc}
                 </p>
               </div>
@@ -277,7 +277,7 @@ const CampusHub: React.FC<CampusHubProps> = ({ onOpenBeta }) => {
                 {c.tags2.map((tag) => (
                   <span
                     key={tag}
-                    className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-uxc-muted-foreground"
+                    className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-ic-muted"
                   >
                     {tag}
                   </span>
@@ -285,7 +285,7 @@ const CampusHub: React.FC<CampusHubProps> = ({ onOpenBeta }) => {
               </div>
 
               {/* Meta row */}
-              <div className="flex items-center gap-4 text-xs text-uxc-muted-foreground">
+              <div className="flex items-center gap-4 text-xs text-ic-muted">
                 <span className="flex items-center gap-1.5">
                   <FileText className="h-3.5 w-3.5" />
                   {c.meta2.pdf}
@@ -305,7 +305,7 @@ const CampusHub: React.FC<CampusHubProps> = ({ onOpenBeta }) => {
             <div className="flex md:flex-col md:items-end md:justify-center shrink-0">
               <Link
                 to="/campus/modulo-02"
-                className="inline-flex items-center gap-2 rounded-full bg-teal px-6 py-3 text-sm font-semibold text-navy-deep hover:opacity-90 transition-opacity"
+                className="inline-flex items-center gap-2 rounded-full bg-ic-teal px-6 py-3 text-sm font-semibold text-ic-ink hover:opacity-90 transition-opacity"
               >
                 {c.cta2}
                 <ArrowRight className="h-4 w-4" />
@@ -314,19 +314,19 @@ const CampusHub: React.FC<CampusHubProps> = ({ onOpenBeta }) => {
           </div>
 
           {/* Module 03 card */}
-          <div className="mt-4 rounded-2xl border border-white/10 bg-uxc-card p-6 md:p-8 flex flex-col md:flex-row gap-6 md:items-start">
+          <div className="mt-4 rounded-2xl border border-white/10 bg-ic-card p-6 md:p-8 flex flex-col md:flex-row gap-6 md:items-start">
             {/* Left: content */}
             <div className="flex-1 flex flex-col gap-4">
               {/* Badge */}
-              <span className="inline-flex self-start items-center rounded-full bg-teal/10 border border-teal/25 px-3 py-1 text-xs font-bold text-teal tracking-wider">
+              <span className="inline-flex self-start items-center rounded-full bg-ic-teal/10 border border-ic-teal/25 px-3 py-1 text-xs font-bold text-ic-teal tracking-wider">
                 {c.badge3}
               </span>
 
               <div>
-                <h3 className="text-xl font-bold font-display text-white mb-2">
+                <h3 className="text-xl font-bold font-brand text-white mb-2">
                   {c.module3Title}
                 </h3>
-                <p className="text-sm text-uxc-muted-foreground leading-relaxed">
+                <p className="text-sm text-ic-muted leading-relaxed">
                   {c.module3Desc}
                 </p>
               </div>
@@ -336,7 +336,7 @@ const CampusHub: React.FC<CampusHubProps> = ({ onOpenBeta }) => {
                 {c.tags3.map((tag) => (
                   <span
                     key={tag}
-                    className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-uxc-muted-foreground"
+                    className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-ic-muted"
                   >
                     {tag}
                   </span>
@@ -344,7 +344,7 @@ const CampusHub: React.FC<CampusHubProps> = ({ onOpenBeta }) => {
               </div>
 
               {/* Meta row */}
-              <div className="flex items-center gap-4 text-xs text-uxc-muted-foreground">
+              <div className="flex items-center gap-4 text-xs text-ic-muted">
                 <span className="flex items-center gap-1.5">
                   <FileText className="h-3.5 w-3.5" />
                   {c.meta3.pdf}
@@ -364,7 +364,7 @@ const CampusHub: React.FC<CampusHubProps> = ({ onOpenBeta }) => {
             <div className="flex md:flex-col md:items-end md:justify-center shrink-0">
               <Link
                 to="/campus/modulo-03"
-                className="inline-flex items-center gap-2 rounded-full bg-teal px-6 py-3 text-sm font-semibold text-navy-deep hover:opacity-90 transition-opacity"
+                className="inline-flex items-center gap-2 rounded-full bg-ic-teal px-6 py-3 text-sm font-semibold text-ic-ink hover:opacity-90 transition-opacity"
               >
                 {c.cta3}
                 <ArrowRight className="h-4 w-4" />
@@ -374,26 +374,26 @@ const CampusHub: React.FC<CampusHubProps> = ({ onOpenBeta }) => {
 
           {/* ── Nivel 2 ───────────────────────────────────────────────── */}
           <div className="flex items-center gap-3 mt-12 mb-5">
-            <span className="text-xs font-bold uppercase tracking-widest text-teal">
+            <span className="text-xs font-bold uppercase tracking-widest text-ic-teal">
               {c.nivel2Label}
             </span>
             <div className="flex-1 h-px bg-white/10" />
           </div>
 
           {/* Module 04 card */}
-          <div className="rounded-2xl border border-white/10 bg-uxc-card p-6 md:p-8 flex flex-col md:flex-row gap-6 md:items-start">
+          <div className="rounded-2xl border border-white/10 bg-ic-card p-6 md:p-8 flex flex-col md:flex-row gap-6 md:items-start">
             {/* Left: content */}
             <div className="flex-1 flex flex-col gap-4">
               {/* Badge */}
-              <span className="inline-flex self-start items-center rounded-full bg-teal/10 border border-teal/25 px-3 py-1 text-xs font-bold text-teal tracking-wider">
+              <span className="inline-flex self-start items-center rounded-full bg-ic-teal/10 border border-ic-teal/25 px-3 py-1 text-xs font-bold text-ic-teal tracking-wider">
                 {c.badge4}
               </span>
 
               <div>
-                <h3 className="text-xl font-bold font-display text-white mb-2">
+                <h3 className="text-xl font-bold font-brand text-white mb-2">
                   {c.module4Title}
                 </h3>
-                <p className="text-sm text-uxc-muted-foreground leading-relaxed">
+                <p className="text-sm text-ic-muted leading-relaxed">
                   {c.module4Desc}
                 </p>
               </div>
@@ -403,7 +403,7 @@ const CampusHub: React.FC<CampusHubProps> = ({ onOpenBeta }) => {
                 {c.tags4.map((tag) => (
                   <span
                     key={tag}
-                    className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-uxc-muted-foreground"
+                    className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-ic-muted"
                   >
                     {tag}
                   </span>
@@ -411,7 +411,7 @@ const CampusHub: React.FC<CampusHubProps> = ({ onOpenBeta }) => {
               </div>
 
               {/* Meta row */}
-              <div className="flex items-center gap-4 text-xs text-uxc-muted-foreground">
+              <div className="flex items-center gap-4 text-xs text-ic-muted">
                 <span className="flex items-center gap-1.5">
                   <FileText className="h-3.5 w-3.5" />
                   {c.meta4.pdf}
@@ -431,7 +431,7 @@ const CampusHub: React.FC<CampusHubProps> = ({ onOpenBeta }) => {
             <div className="flex md:flex-col md:items-end md:justify-center shrink-0">
               <Link
                 to="/campus/modulo-04"
-                className="inline-flex items-center gap-2 rounded-full bg-teal px-6 py-3 text-sm font-semibold text-navy-deep hover:opacity-90 transition-opacity"
+                className="inline-flex items-center gap-2 rounded-full bg-ic-teal px-6 py-3 text-sm font-semibold text-ic-ink hover:opacity-90 transition-opacity"
               >
                 {c.cta4}
                 <ArrowRight className="h-4 w-4" />
@@ -440,19 +440,19 @@ const CampusHub: React.FC<CampusHubProps> = ({ onOpenBeta }) => {
           </div>
 
           {/* Module 05 card */}
-          <div className="mt-4 rounded-2xl border border-white/10 bg-uxc-card p-6 md:p-8 flex flex-col md:flex-row gap-6 md:items-start">
+          <div className="mt-4 rounded-2xl border border-white/10 bg-ic-card p-6 md:p-8 flex flex-col md:flex-row gap-6 md:items-start">
             {/* Left: content */}
             <div className="flex-1 flex flex-col gap-4">
               {/* Badge */}
-              <span className="inline-flex self-start items-center rounded-full bg-teal/10 border border-teal/25 px-3 py-1 text-xs font-bold text-teal tracking-wider">
+              <span className="inline-flex self-start items-center rounded-full bg-ic-teal/10 border border-ic-teal/25 px-3 py-1 text-xs font-bold text-ic-teal tracking-wider">
                 {c.badge5}
               </span>
 
               <div>
-                <h3 className="text-xl font-bold font-display text-white mb-2">
+                <h3 className="text-xl font-bold font-brand text-white mb-2">
                   {c.module5Title}
                 </h3>
-                <p className="text-sm text-uxc-muted-foreground leading-relaxed">
+                <p className="text-sm text-ic-muted leading-relaxed">
                   {c.module5Desc}
                 </p>
               </div>
@@ -462,7 +462,7 @@ const CampusHub: React.FC<CampusHubProps> = ({ onOpenBeta }) => {
                 {c.tags5.map((tag) => (
                   <span
                     key={tag}
-                    className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-uxc-muted-foreground"
+                    className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-ic-muted"
                   >
                     {tag}
                   </span>
@@ -470,7 +470,7 @@ const CampusHub: React.FC<CampusHubProps> = ({ onOpenBeta }) => {
               </div>
 
               {/* Meta row */}
-              <div className="flex items-center gap-4 text-xs text-uxc-muted-foreground">
+              <div className="flex items-center gap-4 text-xs text-ic-muted">
                 <span className="flex items-center gap-1.5">
                   <FileText className="h-3.5 w-3.5" />
                   {c.meta5.pdf}
@@ -490,7 +490,7 @@ const CampusHub: React.FC<CampusHubProps> = ({ onOpenBeta }) => {
             <div className="flex md:flex-col md:items-end md:justify-center shrink-0">
               <Link
                 to="/campus/modulo-05"
-                className="inline-flex items-center gap-2 rounded-full bg-teal px-6 py-3 text-sm font-semibold text-navy-deep hover:opacity-90 transition-opacity"
+                className="inline-flex items-center gap-2 rounded-full bg-ic-teal px-6 py-3 text-sm font-semibold text-ic-ink hover:opacity-90 transition-opacity"
               >
                 {c.cta5}
                 <ArrowRight className="h-4 w-4" />
@@ -499,19 +499,19 @@ const CampusHub: React.FC<CampusHubProps> = ({ onOpenBeta }) => {
           </div>
 
           {/* Module 06 card */}
-          <div className="mt-4 rounded-2xl border border-white/10 bg-uxc-card p-6 md:p-8 flex flex-col md:flex-row gap-6 md:items-start">
+          <div className="mt-4 rounded-2xl border border-white/10 bg-ic-card p-6 md:p-8 flex flex-col md:flex-row gap-6 md:items-start">
             {/* Left: content */}
             <div className="flex-1 flex flex-col gap-4">
               {/* Badge */}
-              <span className="inline-flex self-start items-center rounded-full bg-teal/10 border border-teal/25 px-3 py-1 text-xs font-bold text-teal tracking-wider">
+              <span className="inline-flex self-start items-center rounded-full bg-ic-teal/10 border border-ic-teal/25 px-3 py-1 text-xs font-bold text-ic-teal tracking-wider">
                 {c.badge6}
               </span>
 
               <div>
-                <h3 className="text-xl font-bold font-display text-white mb-2">
+                <h3 className="text-xl font-bold font-brand text-white mb-2">
                   {c.module6Title}
                 </h3>
-                <p className="text-sm text-uxc-muted-foreground leading-relaxed">
+                <p className="text-sm text-ic-muted leading-relaxed">
                   {c.module6Desc}
                 </p>
               </div>
@@ -521,7 +521,7 @@ const CampusHub: React.FC<CampusHubProps> = ({ onOpenBeta }) => {
                 {c.tags6.map((tag) => (
                   <span
                     key={tag}
-                    className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-uxc-muted-foreground"
+                    className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-ic-muted"
                   >
                     {tag}
                   </span>
@@ -529,7 +529,7 @@ const CampusHub: React.FC<CampusHubProps> = ({ onOpenBeta }) => {
               </div>
 
               {/* Meta row */}
-              <div className="flex items-center gap-4 text-xs text-uxc-muted-foreground">
+              <div className="flex items-center gap-4 text-xs text-ic-muted">
                 <span className="flex items-center gap-1.5">
                   <FileText className="h-3.5 w-3.5" />
                   {c.meta6.pdf}
@@ -549,7 +549,7 @@ const CampusHub: React.FC<CampusHubProps> = ({ onOpenBeta }) => {
             <div className="flex md:flex-col md:items-end md:justify-center shrink-0">
               <Link
                 to="/campus/modulo-06"
-                className="inline-flex items-center gap-2 rounded-full bg-teal px-6 py-3 text-sm font-semibold text-navy-deep hover:opacity-90 transition-opacity"
+                className="inline-flex items-center gap-2 rounded-full bg-ic-teal px-6 py-3 text-sm font-semibold text-ic-ink hover:opacity-90 transition-opacity"
               >
                 {c.cta6}
                 <ArrowRight className="h-4 w-4" />
