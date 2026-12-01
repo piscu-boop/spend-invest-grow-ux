@@ -108,10 +108,10 @@ export function Technology() {
               className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-ic-teal bg-ic-teal-bg p-[26px] shadow-[0_20px_60px_-25px_rgba(47,224,164,0.45)]"
             >
               <span className="flex items-center gap-3.5">
-                <span className="flex h-10 w-10 items-center justify-center rounded-[10px] bg-ic-teal font-brand text-sm font-semibold text-ic-ink">
+                <span className="flex h-10 w-10 items-center justify-center rounded-[10px] bg-ic-teal font-display text-sm font-semibold text-ic-ink">
                   UX
                 </span>
-                <span className="font-brand text-xl font-medium text-white">{c.ux.title}</span>
+                <span className="font-display text-xl font-medium text-white">{c.ux.title}</span>
               </span>
               <span className="text-xs font-semibold uppercase tracking-[0.18em] text-ic-teal">{c.ux.badge}</span>
             </motion.div>
@@ -127,7 +127,7 @@ export function Technology() {
             <div className="grid grid-cols-1 gap-10 lg:grid-cols-[3fr_2fr] lg:items-center">
               <div>
                 <Eyebrow tone="muted">{c.nodo.tag}</Eyebrow>
-                <h3 className="mt-4 text-balance font-brand text-[clamp(26px,3vw,38px)] font-medium leading-[1.15] text-white">
+                <h3 className="mt-4 text-balance font-display text-[clamp(26px,3vw,38px)] font-medium leading-[1.15] text-white">
                   {c.nodo.title} <span className="text-ic-teal">(UIMS)</span>
                 </h3>
                 <p className="mt-5 max-w-2xl text-base leading-[1.7] text-ic-soft md:text-lg">{c.nodo.desc}</p>

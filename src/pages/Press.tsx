@@ -97,7 +97,7 @@ const Press: React.FC = () => {
         </FadeUp>
         <FadeUp delay={0.05}>
           <h1
-            className="mt-4 text-balance font-brand font-medium leading-[1.1] tracking-[-0.02em] text-[clamp(30px,5vw,60px)]"
+            className="mt-4 text-balance font-display font-medium leading-[1.1] tracking-[-0.02em] text-[clamp(30px,5vw,60px)]"
           >
             {c.title}
           </h1>

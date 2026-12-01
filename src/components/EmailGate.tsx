@@ -134,7 +134,7 @@ const EmailGate: React.FC<EmailGateProps> = ({ moduloCaptura, onComplete }) => {
 
   return (
     <div className="max-w-md mx-auto rounded-2xl border border-white/10 bg-ic-card p-6 md:p-8 text-center">
-      <h3 className="text-lg font-semibold text-white font-brand mb-2">{t.title}</h3>
+      <h3 className="text-lg font-semibold text-white font-display mb-2">{t.title}</h3>
       <p className="text-sm text-ic-muted leading-relaxed mb-6">{t.subtitle}</p>
       <form onSubmit={handleSubmit} className="flex flex-col gap-4">
         <input

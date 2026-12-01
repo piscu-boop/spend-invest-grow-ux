@@ -41,7 +41,7 @@ export function Benefits() {
             <FadeUp key={item.title} delay={0.05 * i} className="h-full">
               <div className="flex h-full flex-col gap-3.5 rounded-[20px] border border-ic-line2 bg-ic-card p-8 transition hover:border-ic-teal/50">
                 <span className="text-[13px] font-semibold text-ic-teal">{String(i + 1).padStart(2, "0")}</span>
-                <h3 className="font-brand text-[22px] font-medium text-white">{item.title}</h3>
+                <h3 className="font-display text-[22px] font-medium text-white">{item.title}</h3>
                 <p className="text-base leading-[1.6] text-ic-soft">{item.body}</p>
               </div>
             </FadeUp>

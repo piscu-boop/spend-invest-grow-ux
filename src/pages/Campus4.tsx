@@ -537,7 +537,7 @@ const PDFSection: React.FC<PDFSectionProps> = ({ onGoToTest, lang }) => {
     <div className="max-w-4xl mx-auto px-4 py-8">
       {/* Header bar */}
       <div className="flex items-center justify-between mb-4 flex-wrap gap-3">
-        <h2 className="text-xl font-semibold text-white font-brand">
+        <h2 className="text-xl font-semibold text-white font-display">
           {c.moduleTitle}
         </h2>
         <a
@@ -819,14 +819,14 @@ const ResultScreen: React.FC<ResultScreenProps> = ({ lang, responses, onRetry })
       {/* Score ring */}
       <div className="text-center mb-10">
         <div className="inline-flex flex-col items-center justify-center h-36 w-36 rounded-full border-4 border-ic-teal/30 bg-ic-card mb-6 relative">
-          <span className={`text-4xl font-bold font-brand ${level.color}`}>
+          <span className={`text-4xl font-bold font-display ${level.color}`}>
             {pct}%
           </span>
           <span className="text-xs text-ic-muted mt-1">
             {score}/{total} {c.correct_answers}
           </span>
         </div>
-        <p className={`text-2xl font-bold font-brand mb-2 ${level.color}`}>
+        <p className={`text-2xl font-bold font-display mb-2 ${level.color}`}>
           {level.label}
         </p>
         <p className="text-sm text-ic-muted max-w-sm mx-auto">
@@ -915,7 +915,7 @@ const Campus4Page: React.FC<Campus4Props> = ({ onOpenBeta }) => {
             <p className="text-xs font-semibold uppercase tracking-widest text-ic-teal mb-3">
               UX Campus
             </p>
-            <h1 className="text-3xl md:text-4xl font-bold font-brand text-white">
+            <h1 className="text-3xl md:text-4xl font-bold font-display text-white">
               {language === "es" ? "Nivel 2 — Educación Financiera" : "Level 2 — Financial Education"}
             </h1>
           </div>

@@ -42,7 +42,7 @@ const DIM_RANGE = [0.6, 0.75];
 // la palabra larga "INVERTÍ COMPRANDO®" no aplaste la línea.
 const ROW =
   "grid grid-cols-1 items-center gap-y-3 md:grid-cols-[minmax(0,max-content)_minmax(48px,1fr)_220px] md:gap-x-8";
-const WORD = "font-brand font-medium leading-none text-[clamp(26px,3.4vw,48px)] md:whitespace-nowrap";
+const WORD = "font-display font-medium leading-none text-[clamp(26px,3.4vw,48px)] md:whitespace-nowrap";
 
 function LegacyRail({ progress, start, word, desc }: { progress: MotionValue<number>; start: number; word: string; desc: string }) {
   const wordOpacity = useTransform(progress, [start, start + 0.07], [0, 1]);
@@ -133,7 +133,7 @@ export function Standard() {
           </div>
 
           <motion.p
-            className="mt-4 font-brand font-medium text-white text-[clamp(26px,3.4vw,44px)] md:mt-[72px]"
+            className="mt-4 font-display font-medium text-white text-[clamp(26px,3.4vw,44px)] md:mt-[72px]"
             style={{ opacity: closingOpacity }}
           >
             {c.closing}

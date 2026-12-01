@@ -141,7 +141,7 @@ const CampusHub: React.FC<CampusHubProps> = ({ onOpenBeta }) => {
           <p className="text-xs font-semibold uppercase tracking-widest text-ic-teal mb-4">
             {c.eyebrow}
           </p>
-          <h1 className="text-4xl md:text-5xl font-bold font-brand text-white leading-tight mb-6">
+          <h1 className="text-4xl md:text-5xl font-bold font-display text-white leading-tight mb-6">
             {c.title}
           </h1>
           <p className="text-base md:text-lg text-ic-muted leading-relaxed max-w-2xl mx-auto">
@@ -165,7 +165,7 @@ const CampusHub: React.FC<CampusHubProps> = ({ onOpenBeta }) => {
                   className="relative rounded-2xl border border-white/10 bg-ic-card px-6 py-7 flex flex-col gap-3"
                 >
                   {/* Step number */}
-                  <span className="absolute top-5 right-5 text-xs font-bold text-white/15 font-brand">
+                  <span className="absolute top-5 right-5 text-xs font-bold text-white/15 font-display">
                     0{i + 1}
                   </span>
                   <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-ic-teal/10 border border-ic-teal/20">
@@ -205,7 +205,7 @@ const CampusHub: React.FC<CampusHubProps> = ({ onOpenBeta }) => {
               </span>
 
               <div>
-                <h3 className="text-xl font-bold font-brand text-white mb-2">
+                <h3 className="text-xl font-bold font-display text-white mb-2">
                   {c.moduleTitle}
                 </h3>
                 <p className="text-sm text-ic-muted leading-relaxed">
@@ -264,7 +264,7 @@ const CampusHub: React.FC<CampusHubProps> = ({ onOpenBeta }) => {
               </span>
 
               <div>
-                <h3 className="text-xl font-bold font-brand text-white mb-2">
+                <h3 className="text-xl font-bold font-display text-white mb-2">
                   {c.module2Title}
                 </h3>
                 <p className="text-sm text-ic-muted leading-relaxed">
@@ -323,7 +323,7 @@ const CampusHub: React.FC<CampusHubProps> = ({ onOpenBeta }) => {
               </span>
 
               <div>
-                <h3 className="text-xl font-bold font-brand text-white mb-2">
+                <h3 className="text-xl font-bold font-display text-white mb-2">
                   {c.module3Title}
                 </h3>
                 <p className="text-sm text-ic-muted leading-relaxed">
@@ -390,7 +390,7 @@ const CampusHub: React.FC<CampusHubProps> = ({ onOpenBeta }) => {
               </span>
 
               <div>
-                <h3 className="text-xl font-bold font-brand text-white mb-2">
+                <h3 className="text-xl font-bold font-display text-white mb-2">
                   {c.module4Title}
                 </h3>
                 <p className="text-sm text-ic-muted leading-relaxed">
@@ -449,7 +449,7 @@ const CampusHub: React.FC<CampusHubProps> = ({ onOpenBeta }) => {
               </span>
 
               <div>
-                <h3 className="text-xl font-bold font-brand text-white mb-2">
+                <h3 className="text-xl font-bold font-display text-white mb-2">
                   {c.module5Title}
                 </h3>
                 <p className="text-sm text-ic-muted leading-relaxed">
@@ -508,7 +508,7 @@ const CampusHub: React.FC<CampusHubProps> = ({ onOpenBeta }) => {
               </span>
 
               <div>
-                <h3 className="text-xl font-bold font-brand text-white mb-2">
+                <h3 className="text-xl font-bold font-display text-white mb-2">
                   {c.module6Title}
                 </h3>
                 <p className="text-sm text-ic-muted leading-relaxed">

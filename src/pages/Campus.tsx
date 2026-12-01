@@ -534,7 +534,7 @@ const PDFSection: React.FC<PDFSectionProps> = ({ onGoToTest, lang }) => {
     <div className="max-w-4xl mx-auto px-4 py-8">
       {/* Header bar */}
       <div className="flex items-center justify-between mb-6 flex-wrap gap-3">
-        <h2 className="text-xl font-semibold text-white font-brand">
+        <h2 className="text-xl font-semibold text-white font-display">
           {c.moduleTitle}
         </h2>
         <a
@@ -682,7 +682,7 @@ const TestSection: React.FC<TestSectionProps> = ({ lang }) => {
 
   return (
     <div className="max-w-2xl mx-auto px-4 py-8">
-      <h2 className="text-xl font-semibold text-white font-brand mb-6">
+      <h2 className="text-xl font-semibold text-white font-display mb-6">
         {c.testTitle}
       </h2>
 
@@ -822,13 +822,13 @@ const ResultScreen: React.FC<ResultScreenProps> = ({ lang, responses, onRetry })
     <div className="max-w-2xl mx-auto px-4 py-8">
       {/* Score card */}
       <div className="rounded-2xl border border-white/10 bg-ic-card p-8 text-center mb-8">
-        <p className="text-5xl font-bold font-brand text-white mb-1">
+        <p className="text-5xl font-bold font-display text-white mb-1">
           {score}<span className="text-2xl text-ic-muted">/{total}</span>
         </p>
         <p className="text-sm text-ic-muted mb-3">
           {score} {c.correct_answers}
         </p>
-        <p className={`text-2xl font-semibold font-brand ${levelColor}`}>{level}</p>
+        <p className={`text-2xl font-semibold font-display ${levelColor}`}>{level}</p>
         <p className="text-sm text-ic-muted mt-2 max-w-sm mx-auto">{levelDesc}</p>
       </div>
 
@@ -906,7 +906,7 @@ const CampusPage: React.FC<CampusProps> = ({ onOpenBeta }) => {
             <p className="text-xs font-semibold uppercase tracking-widest text-ic-teal mb-3">
               UX Campus
             </p>
-            <h1 className="text-3xl md:text-4xl font-bold font-brand text-white">
+            <h1 className="text-3xl md:text-4xl font-bold font-display text-white">
               {language === "es" ? "Nivel 1 — Educación Financiera" : "Level 1 — Financial Education"}
             </h1>
           </div>

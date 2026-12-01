@@ -66,7 +66,7 @@ export function People() {
       <FadeUp>
         <div className="mx-auto flex max-w-[1200px] flex-wrap items-center justify-between gap-10 rounded-[28px] border border-ic-line2 bg-ic-surface p-[clamp(32px,5vw,64px)]">
           <div className="flex flex-[1_1_420px] flex-col gap-4">
-            <h2 className="font-brand font-medium text-white text-[clamp(26px,3.2vw,40px)]">{c.title}</h2>
+            <h2 className="font-display font-medium text-white text-[clamp(26px,3.2vw,40px)]">{c.title}</h2>
             <p className="text-lg leading-[1.6] text-ic-soft">{c.body}</p>
           </div>
 

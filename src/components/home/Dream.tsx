@@ -25,7 +25,7 @@ export function Dream() {
       <div className="mx-auto flex max-w-[920px] flex-col items-center gap-7 text-center">
         <FadeUp><Eyebrow tone="gold">{c.eyebrow}</Eyebrow></FadeUp>
         <FadeUp delay={0.05}>
-          <h2 className="text-balance font-brand font-medium leading-[1.18] text-white text-[clamp(30px,4.4vw,56px)]">{c.title}</h2>
+          <h2 className="text-balance font-display font-medium leading-[1.18] text-white text-[clamp(30px,4.4vw,56px)]">{c.title}</h2>
         </FadeUp>
       </div>
     </section>

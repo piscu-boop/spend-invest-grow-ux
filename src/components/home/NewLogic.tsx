@@ -78,7 +78,7 @@ export function NewLogic() {
           <FadeUp><Eyebrow>{c.eyebrow}</Eyebrow></FadeUp>
           <FadeUp delay={0.05}>
             {/* Primera frase en una sola línea desde tablet; en mobile puede cortar */}
-            <h2 className="font-brand font-medium leading-[1.25] tracking-[-0.01em] text-white text-[clamp(22px,2.55vw,36px)]">
+            <h2 className="font-display font-medium leading-[1.25] tracking-[-0.01em] text-white text-[clamp(22px,2.55vw,36px)]">
               <span className="md:whitespace-nowrap">{c.title[0]}</span>
               <br />
               {c.title[1]}

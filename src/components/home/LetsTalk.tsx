@@ -32,7 +32,7 @@ export function LetsTalk() {
       <div className="mx-auto flex max-w-[900px] flex-col items-center gap-6 text-center">
         <FadeUp><Eyebrow tone="gold">{c.eyebrow}</Eyebrow></FadeUp>
         <FadeUp delay={0.05}>
-          <h2 className="text-balance font-brand font-medium leading-[1.15] text-white text-[clamp(30px,4.4vw,56px)]">{c.title}</h2>
+          <h2 className="text-balance font-display font-medium leading-[1.15] text-white text-[clamp(30px,4.4vw,56px)]">{c.title}</h2>
         </FadeUp>
         <FadeUp delay={0.1}><p className="text-lg text-ic-soft md:text-xl">{c.body}</p></FadeUp>
         <FadeUp delay={0.15}>

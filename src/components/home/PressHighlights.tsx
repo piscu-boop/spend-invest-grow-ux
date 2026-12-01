@@ -47,7 +47,7 @@ export function PressHighlights() {
           <div className="flex flex-col gap-4">
             <FadeUp><Eyebrow>{c.eyebrow}</Eyebrow></FadeUp>
             <FadeUp delay={0.05}>
-              <h2 className="text-balance font-brand font-medium text-white text-[clamp(26px,3.2vw,40px)]">{c.title}</h2>
+              <h2 className="text-balance font-display font-medium text-white text-[clamp(26px,3.2vw,40px)]">{c.title}</h2>
             </FadeUp>
           </div>
           <Link to="/press" className="inline-flex items-center gap-1.5 text-[15px] font-medium text-ic-teal hover:text-ic-teal-hover">

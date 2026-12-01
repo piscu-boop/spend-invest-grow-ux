@@ -17,7 +17,7 @@ export function Eyebrow({ children, tone = "teal", className = "" }: { children:
 export function SectionTitle({ children, className = "", as: Tag = "h2" }: { children: ReactNode; className?: string; as?: "h1" | "h2" }) {
   return (
     <Tag
-      className={`text-balance font-brand font-medium leading-[1.15] tracking-[-0.01em] text-white text-[clamp(30px,4vw,52px)] ${className}`}
+      className={`text-balance font-display font-medium leading-[1.15] tracking-[-0.01em] text-white text-[clamp(30px,4vw,52px)] ${className}`}
     >
       {children}
     </Tag>

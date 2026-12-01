@@ -20,7 +20,6 @@ export default {
 		extend: {
 			fontFamily: {
 				display: ['Syne', 'Inter', 'system-ui', 'sans-serif'],
-				brand: ['Unbounded', 'Inter', 'system-ui', 'sans-serif'],
 			},
 			colors: {
 				border: 'hsl(var(--border))',

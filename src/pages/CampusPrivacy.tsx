@@ -116,7 +116,7 @@ const CampusPrivacy: React.FC = () => {
             <p className="text-xs font-semibold uppercase tracking-widest text-ic-teal mb-3">
               {c.eyebrow}
             </p>
-            <h1 className="text-3xl md:text-4xl font-bold font-brand text-white mb-3">
+            <h1 className="text-3xl md:text-4xl font-bold font-display text-white mb-3">
               {c.title}
             </h1>
           </div>
@@ -128,7 +128,7 @@ const CampusPrivacy: React.FC = () => {
           <div className="flex flex-col gap-8">
             {c.sections.map((s) => (
               <div key={s.heading}>
-                <h2 className="text-lg font-semibold text-white font-brand mb-2">
+                <h2 className="text-lg font-semibold text-white font-display mb-2">
                   {s.heading}
                 </h2>
                 <p className="text-sm text-ic-muted leading-relaxed">
