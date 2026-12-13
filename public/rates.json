@@ -17,7 +17,7 @@
     "Para verificar un ID CAFCI: abrir https://www.cafci.org.ar/ficha-fondo.html?q={fundId};{classId}"
   ],
   "version": "3",
-  "lastUpdated": "2026-12-12T17:57:26.786Z",
+  "lastUpdated": "2026-12-13T09:01:29.751Z",
   "generatedBy": "scripts/fetchRates.js",
   "liveRatesCount": 2,
   "totalWallets": 4,
@@ -42,7 +42,7 @@
       "status": "live",
       "sourceType": "aggregator",
       "sourceLabel": "Tercero conectado a CAFCI (Naranja X, vigente 03/06/2026)",
-      "lastUpdated": "2026-12-12T17:57:27.353Z"
+      "lastUpdated": "2026-12-13T09:01:30.373Z"
     },
     {
       "id": "uala",
@@ -52,7 +52,7 @@
       "status": "live",
       "sourceType": "aggregator",
       "sourceLabel": "Tercero conectado a CAFCI (Ualá, vigente 03/06/2026)",
-      "lastUpdated": "2026-12-12T17:57:27.354Z"
+      "lastUpdated": "2026-12-13T09:01:30.373Z"
     },
     {
       "id": "personalpay",
