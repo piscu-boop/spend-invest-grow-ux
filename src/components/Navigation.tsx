@@ -31,8 +31,8 @@ const ROUTE_LINKS = {
 };
 
 const content = {
-  es: { cta: "Agendar demo", openMenu: "Abrir menú", closeMenu: "Cerrar menú" },
-  en: { cta: "Book a demo", openMenu: "Open menu", closeMenu: "Close menu" },
+  es: { openMenu: "Abrir menú", closeMenu: "Cerrar menú" },
+  en: { openMenu: "Open menu", closeMenu: "Close menu" },
 };
 
 const SECTION_IDS = ["estandar", "beneficios", "tecnologia", "prensa", "hablemos"];
@@ -132,13 +132,6 @@ const Navigation: React.FC<NavigationProps> = () => {
             <div className="flex items-center rounded-full border border-white/15 bg-white/8 px-3 py-1 backdrop-blur">
               <LanguageToggle />
             </div>
-            <a
-              href={sectionHref("#hablemos")}
-              onClick={(e) => handleAnchorClick(e, "#hablemos")}
-              className="inline-flex items-center whitespace-nowrap rounded-full bg-teal px-5 py-2 text-sm font-semibold text-navy-deep transition hover:opacity-90 hover:text-navy-deep"
-            >
-              {c.cta}
-            </a>
           </div>
 
           <button
@@ -177,13 +170,6 @@ const Navigation: React.FC<NavigationProps> = () => {
                 <LanguageToggle />
               </div>
             </div>
-            <a
-              href={sectionHref("#hablemos")}
-              onClick={(e) => handleAnchorClick(e, "#hablemos")}
-              className="mt-4 inline-flex items-center justify-center rounded-full bg-teal px-5 py-3 font-medium text-navy-deep"
-            >
-              {c.cta}
-            </a>
           </nav>
         </div>
       )}
