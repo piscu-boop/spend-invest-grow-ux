@@ -7,7 +7,6 @@ import { Eyebrow, SectionTitle } from "@/components/home/primitives";
 import { FadeUp } from "@/components/site/Reveal";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { JOBS } from "@/data/jobs";
-import { usePageTitle } from "@/hooks/usePageTitle";
 
 const content = {
   es: {
@@ -31,7 +30,6 @@ const content = {
 const Careers: React.FC = () => {
   const { language } = useLanguage();
   const c = content[language];
-  usePageTitle("Careers — UX Capital");
 
   return (
     <div className="min-h-screen bg-ic-bg font-sans text-ic-text">

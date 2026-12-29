@@ -6,7 +6,6 @@ import { ApplicationForm } from "@/components/careers/ApplicationForm";
 import { btnPrimary, SectionTitle } from "@/components/home/primitives";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { JOBS, type Job } from "@/data/jobs";
-import { usePageTitle } from "@/hooks/usePageTitle";
 
 const content = {
   es: { back: "Todos los puestos", apply: "Postularme", formTitle: "Postulate" },
@@ -17,7 +16,6 @@ const JobDetail: React.FC<{ job: Job }> = ({ job }) => {
   const { language } = useLanguage();
   const c = content[language];
   const j = job[language];
-  usePageTitle(`${j.title} — UX Capital`);
 
   return (
     <div className="min-h-screen bg-ic-bg font-sans text-ic-text">

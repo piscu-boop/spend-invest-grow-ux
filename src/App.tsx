@@ -3,12 +3,13 @@ import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route, Navigate, useLocation, useNavigate } from "react-router-dom";
-import { LanguageProvider } from "@/contexts/LanguageContext";
+import { LanguageProvider, useLanguage } from "@/contexts/LanguageContext";
 import BetaModal from '@/components/ui/betaModal';
 import Index from "./pages/Index";
 import { useState, useEffect, useCallback, Suspense, lazy } from "react";
 import { initAnalytics } from "@/lib/analytics";
 import { WAITLIST_SCRIPT_URL } from "@/lib/waitlist";
+import { PAGES } from "@/data/pages";
 
 // Code-split secondary routes so the initial bundle only contains the
 // landing page. Each of these is loaded on demand when the user
@@ -96,6 +97,18 @@ const ScrollToTop: React.FC = () => {
   return null;
 };
 
+// Título de la pestaña según la página y el idioma
+const PageTitle: React.FC = () => {
+  const { pathname } = useLocation();
+  const { language } = useLanguage();
+  useEffect(() => {
+    const path = pathname.replace(/\/+$/, "") || "/";
+    const page = PAGES.find((p) => p.path === path);
+    if (page) document.title = page.title[language];
+  }, [pathname, language]);
+  return null;
+};
+
 // Inner component — lives inside BrowserRouter so it can use useLocation/useNavigate
 const AppInner: React.FC = () => {
   const [betaOpen, setBetaOpen] = useState(false);
@@ -119,6 +132,7 @@ const AppInner: React.FC = () => {
   return (
     <>
       <ScrollToTop />
+      <PageTitle />
       <Suspense fallback={<RouteFallback />}>
         <Routes>
           <Route path="/"

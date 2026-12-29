@@ -1,10 +1,10 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
-import { careersPages } from './vite-careers-pages';
+import { staticPages } from './vite-static-pages';
 
 export default defineConfig({
   base: '/',
-  plugins: [react(), careersPages()],
+  plugins: [react(), staticPages()],
   build: {
     outDir: 'docs',
     emptyOutDir: false,
