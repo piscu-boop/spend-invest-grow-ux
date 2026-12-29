@@ -26,8 +26,8 @@ const SECTION_LINKS = {
 };
 
 const ROUTE_LINKS = {
-  es: [{ href: "/campus", label: "UX Campus" }],
-  en: [{ href: "/campus", label: "UX Campus" }],
+  es: [{ href: "/campus", label: "UX Campus" }, { href: "/careers", label: "Careers" }],
+  en: [{ href: "/campus", label: "UX Campus" }, { href: "/careers", label: "Careers" }],
 };
 
 const content = {
@@ -102,7 +102,7 @@ const Navigation: React.FC<NavigationProps> = () => {
             <img src="/lovable-uploads/logo-capital.png" alt="UX Capital" className="h-7 w-auto md:h-8" />
           </Link>
 
-          <nav className="hidden items-center gap-7 lg:flex">
+          <nav className="hidden items-center gap-5 whitespace-nowrap lg:flex xl:gap-7">
             {sectionLinks.map((l) => (
               <a
                 key={l.href}
@@ -135,7 +135,7 @@ const Navigation: React.FC<NavigationProps> = () => {
             <a
               href={sectionHref("#hablemos")}
               onClick={(e) => handleAnchorClick(e, "#hablemos")}
-              className="inline-flex items-center rounded-full bg-teal px-5 py-2 text-sm font-semibold text-navy-deep transition hover:opacity-90 hover:text-navy-deep"
+              className="inline-flex items-center whitespace-nowrap rounded-full bg-teal px-5 py-2 text-sm font-semibold text-navy-deep transition hover:opacity-90 hover:text-navy-deep"
             >
               {c.cta}
             </a>

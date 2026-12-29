@@ -28,6 +28,8 @@ const Campus5Page = lazy(() => import("./pages/Campus5"));
 const Campus6Page = lazy(() => import("./pages/Campus6"));
 const CampusHub = lazy(() => import("./pages/CampusHub"));
 const CampusPrivacy = lazy(() => import("./pages/CampusPrivacy"));
+const Careers = lazy(() => import("./pages/Careers"));
+const CareersJob = lazy(() => import("./pages/CareersJob"));
 
 const queryClient = new QueryClient();
 
@@ -166,6 +168,12 @@ const AppInner: React.FC = () => {
           />
           <Route path="/campus/privacidad"
             element={<CampusPrivacy />}
+          />
+          <Route path="/careers"
+            element={<Careers />}
+          />
+          <Route path="/careers/:slug"
+            element={<CareersJob />}
           />
           <Route path="/registro"
             element={

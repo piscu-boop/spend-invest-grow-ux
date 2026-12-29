@@ -8,6 +8,7 @@ const QUICK_LINKS = {
     { label: "UIMS", href: "/#uims" },
     { label: "Prensa", href: "/press" },
     { label: "UX Campus", href: "/campus" },
+    { label: "Careers", href: "/careers" },
     { label: "Contacto", href: "/#hablemos" },
   ],
   en: [
@@ -17,6 +18,7 @@ const QUICK_LINKS = {
     { label: "UIMS", href: "/#uims" },
     { label: "Press", href: "/press" },
     { label: "UX Campus", href: "/campus" },
+    { label: "Careers", href: "/careers" },
     { label: "Contact", href: "/#hablemos" },
   ],
 };
